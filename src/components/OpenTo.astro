@@ -1,0 +1,51 @@
+---
+import { profile } from '../data/profile';
+const a = profile.availability;
+const fieldIcons: Record<string, string> = {
+  'Back-end development': 'M4 6h16M4 12h16M4 18h10',
+  Data: 'M4 19V9m6 10V5m6 14v-7m4 7H2',
+  AI: 'M12 3v3m0 12v3M3 12h3m12 0h3M6.3 6.3l2.1 2.1m7.2 7.2 2.1 2.1m0-11.4-2.1 2.1m-7.2 7.2-2.1 2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  Cybersecurity: 'M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3zm-3 9 2 2 4-4',
+};
+---
+{a.badge && (
+  <section id="open-to" class="wrap pt-24 md:pt-32" aria-labelledby="open-to-title">
+    <div class="reveal relative overflow-hidden rounded-[2rem] p-[1.5px] [background:var(--grad)]">
+      <div class="relative grid gap-10 rounded-[calc(2rem-1.5px)] bg-bg-2 p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:p-14">
+        <div class="pointer-events-none absolute -right-20 -top-28 size-80 rounded-full bg-c2 opacity-20 blur-3xl" aria-hidden="true"></div>
+        <div class="relative">
+          <p class="pill border border-line">
+            <span class="pulse-dot size-2 rounded-full bg-lime"></span> Available · actively looking
+          </p>
+          <h2 id="open-to-title" class="mt-6 text-[clamp(2rem,4.5vw,3.4rem)]">
+            {a.headline.replace(/apprenticeship$/, '')}<span class="grad-text">{a.headline.endsWith('apprenticeship') ? 'apprenticeship' : ''}</span>
+          </h2>
+          <p class="mt-5 max-w-xl text-lg text-ink-2">{a.summary}</p>
+          <ul class="mt-7 flex flex-wrap gap-2.5" aria-label="Fields">
+            {a.fields.map((f) => (
+              <li class="flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-medium">
+                {fieldIcons[f] && (
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="url(#gstroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={fieldIcons[f]} /></svg>
+                )}
+                {f}
+              </li>
+            ))}
+          </ul>
+          <svg width="0" height="0" class="absolute" aria-hidden="true"><defs><linearGradient id="gstroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--c1)" /><stop offset=".5" stop-color="var(--c2)" /><stop offset="1" stop-color="var(--c3)" /></linearGradient></defs></svg>
+        </div>
+
+        <div class="relative flex flex-col gap-4">
+          {a.offers.map((o, i) => (
+            <div class={`rounded-2xl border p-6 ${i === 0 ? 'border-transparent bg-[image:var(--grad)] text-white' : 'border-line'}`}>
+              <p class={`font-mono text-xs ${i === 0 ? 'text-white/80' : 'text-ink-3'}`}>{i === 0 ? 'Priority' : 'Also open to'}</p>
+              <p class="mt-2 font-display text-xl font-semibold">{o.type}</p>
+              <p class={`mt-1 text-lg font-semibold ${i === 0 ? '' : 'grad-text'}`}>{o.period}</p>
+              <p class={`mt-2 text-sm ${i === 0 ? 'text-white/85' : 'text-ink-2'}`}>{o.detail}</p>
+            </div>
+          ))}
+          <a href="#contact" class="btn btn-glass glass mt-2 justify-center">Let's talk <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

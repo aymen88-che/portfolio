@@ -7,6 +7,7 @@ import Skills from '../components/Skills.astro';
 import Education from '../components/Education.astro';
 import Contact from '../components/Contact.astro';
 import TechMarquee from '../components/TechMarquee.astro';
+import OpenTo from '../components/OpenTo.astro';
 import { profile } from '../data/profile';
 
 const jsonLd = {
@@ -20,11 +21,15 @@ const jsonLd = {
   alumniOf: { '@type': 'CollegeOrUniversity', name: profile.school.name },
   knowsLanguage: profile.languages.map((l) => l.name),
   sameAs: [profile.links.github, profile.links.linkedin],
+  seeks: profile.availability.badge
+    ? { '@type': 'Demand', description: profile.availability.offers.map((o) => `${o.type} (${o.period})`).join('; ') + ' — ' + profile.availability.fields.join(', ') }
+    : undefined,
 };
 ---
 <Base title={`${profile.name} — ${profile.title}`} description={profile.description} jsonLd={jsonLd}>
   <Hero />
   <TechMarquee />
+  <OpenTo />
   <About />
   <Projects />
   <Skills />

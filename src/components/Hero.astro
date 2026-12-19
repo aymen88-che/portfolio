@@ -17,10 +17,11 @@ const phrases = ['data structures in C.', 'algorithms that scale.', 'interfaces 
 
   <div class="wrap relative grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
     <div>
-      <p class="glass pill fade-up" style="--d:.05s">
+      <a href={profile.availability.badge ? '#open-to' : '#about'} class="glass pill fade-up transition-colors hover:text-ink" style="--d:.05s">
         <span class="pulse-dot size-2 rounded-full bg-lime"></span>
-        {profile.school.name} · Year 2 · {profile.location.split(',')[0]}
-      </p>
+        {profile.availability.badge || `${profile.school.name} · ${profile.location.split(',')[0]}`}
+        {profile.availability.badge && <span aria-hidden="true">→</span>}
+      </a>
 
       <h1 id="hero-title" class="split mt-7 text-[clamp(2.9rem,8.5vw,6.8rem)] font-bold uppercase leading-[0.92]" aria-label={profile.name}>
         <span class="block" aria-hidden="true">{split(first).map((c) => <span class="ch" style={`--i:${c.i}`}>{c.ch}</span>)}</span>

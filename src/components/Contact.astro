@@ -8,7 +8,11 @@ import { profile } from '../data/profile';
     <div class="relative">
       <p class="font-mono text-sm text-white/80">05 / Contact</p>
       <h2 id="contact-title" class="mt-4 max-w-3xl text-[clamp(2.2rem,6vw,4.75rem)]">Let's build something together.</h2>
-      <p class="mt-6 max-w-xl text-lg text-white/85">Internship, project, or a question about one of my repos — my inbox is open.</p>
+      <p class="mt-6 max-w-xl text-lg text-white/85">
+        {profile.availability.badge
+          ? `Hiring an apprentice from September 2027, or a summer intern in ${profile.availability.fields.map((f) => (f === 'AI' ? f : f.toLowerCase())).join(', ').replace(/, ([^,]*)$/, ' or $1')}? Let's talk.`
+          : 'Internship, project, or a question about one of my repos — my inbox is open.'}
+      </p>
 
       <div class="mt-10 flex flex-wrap items-center gap-3">
         <a href={`mailto:${profile.email}`} class="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-[#0d0d14] transition-transform hover:-translate-y-0.5">

@@ -75,7 +75,7 @@ Le site est 100 % statique : `npm run build` produit le dossier `dist/`.
 
 1. Pousse ce dossier sur un dépôt GitHub.
 2. Sur https://vercel.com → *Add New… → Project* → importe le dépôt. Vercel détecte Astro tout seul (commande `npm run build`, dossier `dist`).
-3. Dans *Settings → Environment Variables*, ajoute `SITE_URL` = l'adresse finale (ex. `https://aymen-cherif.vercel.app`), puis redéploie. Elle sert aux URL canoniques, au sitemap et à l'image d'aperçu.
+3. Dans *Settings → Environment Variables*, ajoute `SITE_URL` = l'adresse finale (ex. `https://aymencherif.vercel.app`), puis redéploie. Elle sert aux URL canoniques, au sitemap et à l'image d'aperçu.
 
 Chaque `git push` sur `main` redéploie le site automatiquement.
 

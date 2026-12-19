@@ -63,7 +63,7 @@ export const profile: Profile = {
     linkedin: 'https://www.linkedin.com/in/aymen-cherif-400746235',
   },
   cv: '',
-  avatar: '',
+  avatar: '/avatar.svg',
   availability: {
     badge: 'Open to a 3-year apprenticeship · Sept 2027',
     headline: 'Looking for a 3-year apprenticeship',

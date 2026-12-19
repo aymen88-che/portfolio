@@ -1,0 +1,31 @@
+---
+import { profile } from '../data/profile';
+import SectionHead from './SectionHead.astro';
+const github = profile.links.github.replace('https://', '');
+const linkedin = profile.links.linkedin.replace('https://www.', '');
+---
+<section id="contact" class="reveal wrap pt-24 md:pt-32" aria-labelledby="contact-title">
+  <SectionHead n={5} id="contact" title="Contact" />
+  <div class="grid gap-x-12 md:grid-cols-[8rem_1fr]">
+    <div class="hidden md:block"></div>
+    <div>
+      <p class="max-w-2xl font-display text-[clamp(1.6rem,3.5vw,2.5rem)] leading-tight">
+        Internship, project or just a question about one of my repos — write to me.
+      </p>
+      <a href={`mailto:${profile.email}`} class="mt-8 inline-block break-all font-mono text-lg text-accent underline decoration-1 underline-offset-[0.3em] sm:text-2xl">
+        {profile.email}
+      </a>
+      <ul class="mt-12 grid max-w-2xl border-t border-ink font-mono text-sm sm:grid-cols-2">
+        <li class="border-b border-rule sm:border-r sm:pr-6">
+          <a href={profile.links.github} rel="me" class="flex justify-between gap-4 py-4 hover:text-accent"><span class="text-ink-3">GitHub</span><span>{github} ↗</span></a>
+        </li>
+        <li class="border-b border-rule sm:pl-6">
+          <a href={profile.links.linkedin} rel="me" class="flex justify-between gap-4 py-4 hover:text-accent"><span class="text-ink-3">LinkedIn</span><span class="truncate">{linkedin.replace('linkedin.com/in/', 'in/')} ↗</span></a>
+        </li>
+      </ul>
+      {profile.cv && (
+        <a href={profile.cv} download class="btn btn-primary mt-10">Download CV (PDF) <span aria-hidden="true">↓</span></a>
+      )}
+    </div>
+  </div>
+</section>

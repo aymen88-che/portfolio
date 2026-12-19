@@ -1,0 +1,8 @@
+---
+interface Props { n: number; id: string; title: string; kicker?: string }
+const { n, id, title, kicker } = Astro.props;
+---
+<div class="mb-10 grid gap-3 md:gap-x-12 md:mb-14 md:grid-cols-[8rem_1fr] md:items-baseline">
+  <p class="label" aria-hidden="true">§ {n}{kicker ? ` — ${kicker}` : ''}</p>
+  <h2 id={`${id}-title`} class="text-4xl sm:text-5xl">{title}</h2>
+</div>

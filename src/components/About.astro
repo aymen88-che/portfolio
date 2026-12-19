@@ -1,0 +1,35 @@
+---
+import { profile } from '../data/profile';
+import SectionHead from './SectionHead.astro';
+---
+<section id="about" class="reveal wrap pt-24 md:pt-32" aria-labelledby="about-title">
+  <SectionHead n={1} id="about" title="About" />
+  <div class="grid gap-12 md:grid-cols-[8rem_1fr]">
+    <div class="hidden md:block"></div>
+    <div class="grid gap-12 lg:grid-cols-[1fr_16rem]">
+      <div class="space-y-5 text-lg text-ink-2">
+        {profile.bio.map((p, i) => <p class={i === 0 ? 'font-display text-2xl leading-snug text-ink' : ''}>{p}</p>)}
+      </div>
+      <dl class="space-y-6 border-t border-rule pt-6 text-[0.95rem] lg:border-l lg:border-t-0 lg:pl-8 lg:pt-1">
+        <div>
+          <dt class="label mb-1">Studying</dt>
+          <dd>{profile.school.program}<br /><span class="text-ink-3">{profile.school.name} · {profile.school.years}</span></dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Based in</dt>
+          <dd>{profile.location}</dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Languages</dt>
+          <dd>
+            <ul>
+              {profile.languages.map((l) => (
+                <li class="flex justify-between gap-4"><span>{l.name}</span><span class="font-mono text-sm text-ink-3">{l.level}</span></li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

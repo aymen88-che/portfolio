@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --paper: #f5f2ea;
+  --paper-2: #ece7db;
+  --ink: #16161a;
+  --ink-2: #44434a;
+  --ink-3: #6b6a70;
+  --rule: #d8d1c1;
+  --accent: #1f3fbf;
+  --accent-soft: #dfe3f4;
+  --dot: rgb(22 22 26 / 0.13);
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #121215;
+  --paper-2: #1b1b20;
+  --ink: #ece9e1;
+  --ink-2: #bdbab2;
+  --ink-3: #8f8c86;
+  --rule: #2e2e35;
+  --accent: #8ea2ff;
+  --accent-soft: #232a4d;
+  --dot: rgb(236 233 225 / 0.09);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 68rem);
+    margin-inline: auto;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.15s, color 0.15s;
+  }
+  .link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    transition: background-color 0.15s, color 0.15s, transform 0.15s;
+  }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  .dot-grid {
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Long-form project text */
+  .prose-notebook { color: var(--ink-2); max-width: 44rem; }
+  .prose-notebook h2 {
+    font-size: 1.75rem; color: var(--ink);
+    margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  }
+  .prose-notebook p, .prose-notebook ul { margin: 0 0 1.1rem; }
+  .prose-notebook ul { padding-left: 1.2rem; list-style: none; }
+  .prose-notebook li { position: relative; margin-bottom: 0.4rem; }
+  .prose-notebook li::before {
+    content: '—'; position: absolute; left: -1.2rem; color: var(--ink-3);
+  }
+  .prose-notebook strong { color: var(--ink); font-weight: 600; }
+  .prose-notebook a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose-notebook :not(pre) > code {
+    font-family: var(--font-mono); font-size: 0.86em;
+    background: var(--paper-2); padding: 0.1em 0.35em; border-radius: 2px; color: var(--ink);
+  }
+  .prose-notebook pre {
+    font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.6;
+    background: var(--paper-2) !important; color: var(--ink) !important;
+    border: 1px solid var(--rule); border-radius: 2px;
+    padding: 1rem 1.15rem; margin: 0 0 1.5rem; overflow-x: auto;
+  }
+  .prose-notebook pre code span { color: inherit !important; }
+  .prose-notebook table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; margin: 0 0 1.5rem; }
+  .prose-notebook th {
+    text-align: left; font-family: var(--font-mono); font-weight: 500; font-size: 0.72rem;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+    border-bottom: 1px solid var(--ink); padding: 0.5rem 0.75rem 0.5rem 0;
+  }
+  .prose-notebook td { border-bottom: 1px solid var(--rule); padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; }
+}
+
+/* Reveal on scroll: only hides content when JS is running, so nothing is lost without it. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  html.js .reveal.in { opacity: 1; transform: none; }
+}

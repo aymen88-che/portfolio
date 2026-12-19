@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../data/profile';
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<section id="projects" class="reveal wrap pt-24 md:pt-32" aria-labelledby="projects-title">
+  <SectionHead n={2} id="projects" title="Selected work" />
+  <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
+    {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+  </div>
+  <p class="mt-8 font-mono text-sm text-ink-3">
+    More on <a class="link" href={profile.links.github}>GitHub</a>.
+  </p>
+</section>

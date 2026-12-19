@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { profile } from '../data/profile';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+const props = Astro.props;
+const onHome = Astro.url.pathname === '/';
+const nav = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#contact', label: 'Contact' },
+].map((n) => ({ ...n, href: onHome ? n.href : `/${n.href}` }));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('dark');
+      })();
+    </script>
+    <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121215" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo {...props} />
+  </head>
+  <body class="min-h-dvh bg-paper text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >Skip to content</a
+    >
+
+    <header class="sticky top-0 z-40 border-b border-rule/70 bg-paper/85 backdrop-blur-md">
+      <div class="wrap flex h-16 items-center justify-between">
+        <a href="/" class="font-mono text-sm tracking-wide text-ink">
+          <span class="font-medium">{profile.initials}</span><span class="text-ink-3" aria-hidden="true">.</span><span class="sr-only"> — {profile.name}, home</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="flex items-center gap-1 sm:gap-2">
+            {
+              nav.map((n) => (
+                <li class="hidden sm:block">
+                  <a href={n.href} class="rounded-sm px-2.5 py-2 font-mono text-[0.8rem] text-ink-2 transition-colors hover:text-accent">
+                    {n.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li class="sm:hidden">
+              <a href={nav[1].href} class="px-2 py-2 font-mono text-[0.8rem] text-ink-2">Projects</a>
+            </li>
+            <li class="sm:hidden">
+              <a href={nav[3].href} class="px-2 py-2 font-mono text-[0.8rem] text-ink-2">Contact</a>
+            </li>
+            <li><ThemeToggle /></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-rule">
+      <div class="wrap flex flex-col gap-3 py-8 font-mono text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} {profile.name} · {profile.location}</p>
+        <p class="flex gap-5">
+          <a class="link text-ink-3" href={profile.links.github} rel="me">GitHub</a>
+          <a class="link text-ink-3" href={profile.links.linkedin} rel="me">LinkedIn</a>
+          <a class="link text-ink-3" href={`mailto:${profile.email}`}>Email</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+    </script>
+  </body>
+</html>

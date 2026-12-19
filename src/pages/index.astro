@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: Astro.site?.toString(),
+  email: `mailto:${profile.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Paris', addressCountry: 'FR' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: profile.school.name },
+  knowsLanguage: profile.languages.map((l) => l.name),
+  sameAs: [profile.links.github, profile.links.linkedin],
+};
+---
+<Base title={`${profile.name} — ${profile.title}`} description={profile.description} jsonLd={jsonLd}>
+  <Hero />
+  <About />
+  <Projects />
+  <Skills />
+  <Education />
+  <Contact />
+</Base>

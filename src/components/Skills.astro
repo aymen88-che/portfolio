@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../data/profile';
+import { projectsUsing } from '../lib/skills';
+import SectionHead from './SectionHead.astro';
+const projects = await getCollection('projects');
+---
+<section id="skills" class="reveal wrap pt-24 md:pt-32" aria-labelledby="skills-title">
+  <SectionHead n={3} id="skills" title="Skills" />
+  <div class="grid gap-x-12 md:grid-cols-[8rem_1fr]">
+    <p class="label mb-8 normal-case tracking-normal md:mb-0">Where a skill shows up in a project, it says so.</p>
+    <div class="grid gap-10 sm:grid-cols-2">
+      {profile.skills.map((g) => (
+        <div>
+          <h3 class="mb-4 border-b border-ink pb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink">{g.group}</h3>
+          <ul class="divide-y divide-rule">
+            {g.items.map((s) => {
+              const used = projectsUsing(s, projects);
+              return (
+                <li class="flex items-baseline justify-between gap-4 py-2.5">
+                  <span>{s}</span>
+                  {used.length > 0 && <span class="text-right font-mono text-xs text-ink-3">{used.join(' · ')}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

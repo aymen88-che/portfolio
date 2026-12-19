@@ -1,0 +1,21 @@
+---
+import { profile } from '../data/profile';
+import SectionHead from './SectionHead.astro';
+---
+<section id="education" class="reveal wrap pt-24 md:pt-32" aria-labelledby="education-title">
+  <SectionHead n={4} id="education" title="Education" />
+  <ol class="grid gap-x-12 md:grid-cols-[8rem_1fr]">
+    {profile.education.map((e) => (
+      <li class="contents">
+        <p class="font-mono text-sm text-ink-3 md:pt-1.5">{e.years}</p>
+        <div class="mb-10 mt-2 border-l border-ink pl-6 md:mt-0">
+          <h3 class="text-2xl sm:text-3xl">{e.school}</h3>
+          <p class="mt-2 text-ink-2">{e.program}</p>
+          <ul class="mt-4 space-y-1.5 text-[0.95rem] text-ink-3">
+            {e.details.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

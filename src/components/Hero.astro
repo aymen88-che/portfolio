@@ -1,0 +1,27 @@
+---
+import { profile } from '../data/profile';
+import Avatar from './Avatar.astro';
+---
+<section class="dot-grid relative overflow-hidden border-b border-rule" aria-labelledby="hero-title">
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-paper" aria-hidden="true"></div>
+  <div class="wrap relative grid gap-8 md:gap-12 pb-20 pt-16 sm:pt-24 md:grid-cols-[1fr_auto] md:items-end md:pb-28 md:pt-32">
+    <div>
+      <p class="label mb-8">§ 0 — {profile.location.split(',')[0]} · {profile.school.name} · {profile.school.years.replace(/\s/g, '')}</p>
+      <h1 id="hero-title" class="text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.95]">
+        {profile.name}
+      </h1>
+      <p class="mt-6 max-w-xl font-display text-[clamp(1.35rem,2.6vw,1.9rem)] leading-snug text-ink-2">
+        {profile.title} — <em class="text-ink">{profile.tagline.charAt(0).toLowerCase() + profile.tagline.slice(1)}</em>
+      </p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="btn btn-primary">View projects <span aria-hidden="true">→</span></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        <span class="ml-2 flex gap-4 font-mono text-sm">
+          <a class="link" href={profile.links.github} rel="me">GitHub</a>
+          <a class="link" href={profile.links.linkedin} rel="me">LinkedIn</a>
+        </span>
+      </div>
+    </div>
+    <Avatar class="order-first size-20 md:order-none md:size-44" />
+  </div>
+</section>

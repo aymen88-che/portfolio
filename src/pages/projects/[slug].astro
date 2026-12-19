@@ -1,0 +1,64 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const hasRole = Boolean(d.role || d.contribution?.length);
+---
+<Base title={`${d.title} — ${profile.name}`} description={d.summary} type="article">
+  <article class="wrap pt-10 sm:pt-14">
+    <a href="/#projects" class="font-mono text-sm text-ink-3 hover:text-accent">← All projects</a>
+
+    <header class="mt-10 grid [&>*]:min-w-0 gap-10 border-b border-ink pb-10 lg:grid-cols-[1fr_18rem]">
+      <div>
+        <p class="label">{d.period} · {d.team}</p>
+        <h1 class="mt-4 text-[clamp(3rem,8vw,5.5rem)] leading-[0.95]">{d.title}</h1>
+        <p class="mt-6 max-w-2xl font-display text-2xl leading-snug text-ink-2">{d.summary}</p>
+      </div>
+      <aside class="space-y-6 text-sm lg:border-l lg:border-rule lg:pl-8" aria-label="Project facts">
+        <div>
+          <p class="label mb-2">Stack</p>
+          <ul class="flex flex-wrap gap-2">{d.tech.map((t) => <li class="border border-rule px-2 py-0.5 font-mono text-xs">{t}</li>)}</ul>
+        </div>
+        <div class="flex flex-col gap-2">
+          <a href={d.repo} class="btn btn-primary justify-between">Source on GitHub <span aria-hidden="true">↗</span></a>
+          {d.demo && <a href={d.demo} class="btn btn-ghost justify-between">Live demo <span aria-hidden="true">↗</span></a>}
+        </div>
+      </aside>
+    </header>
+
+    <div class="grid gap-12 pt-4 lg:grid-cols-[1fr_18rem]">
+      <div class="prose-notebook min-w-0">
+        {hasRole && (
+          <section aria-labelledby="role-title">
+            <h2 id="role-title">My role</h2>
+            {d.role && <p><strong>{d.role}</strong></p>}
+            {d.contribution?.length ? <ul>{d.contribution.map((c) => <li>{c}</li>)}</ul> : null}
+          </section>
+        )}
+        <Content />
+      </div>
+    </div>
+
+    {next.id !== project.id && (
+      <nav class="mt-20 border-t border-ink pt-8" aria-label="Next project">
+        <a href={`/projects/${next.id}/`} class="group flex items-baseline justify-between gap-6">
+          <span class="label">Next project</span>
+          <span class="font-display text-3xl transition-colors group-hover:text-accent sm:text-4xl">{next.data.title} →</span>
+        </a>
+      </nav>
+    )}
+  </article>
+</Base>

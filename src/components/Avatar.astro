@@ -1,0 +1,23 @@
+---
+import { profile } from '../data/profile';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+{
+  profile.avatar ? (
+    <img src={profile.avatar} alt={`Portrait of ${profile.name}`} width="176" height="176" class={`rounded-full object-cover ${cls}`} />
+  ) : (
+    <svg viewBox="0 0 176 176" class={cls} role="img" aria-label={`${profile.name} monogram`}>
+      <circle cx="88" cy="88" r="86" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.25" />
+      <g stroke="var(--rule)" stroke-width="1">
+        <line x1="88" y1="14" x2="88" y2="162" />
+        <line x1="14" y1="88" x2="162" y2="88" />
+      </g>
+      <circle cx="88" cy="88" r="52" fill="none" stroke="var(--rule)" stroke-dasharray="2 5" />
+      <text x="88" y="106" text-anchor="middle" font-family="var(--font-display)" font-style="italic" font-size="58" fill="var(--ink)">
+        {profile.initials}
+      </text>
+      <circle cx="139" cy="37" r="6" fill="var(--accent)" />
+    </svg>
+  )
+}

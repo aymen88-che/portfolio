@@ -20,6 +20,10 @@ const projects = defineCollection({
     period: z.string(),
     /** Small illustration on the card. */
     visual: z.enum(['terminal', 'board', 'none']).default('none'),
+    /** Cover photo in public/, e.g. "/projects/crash-tech.jpg". Replaces the illustration on the card. */
+    image: z.string().optional(),
+    /** Short description of the photo, for screen readers. */
+    imageAlt: z.string().default(''),
   }),
 });
 

@@ -54,6 +54,8 @@ contribution:                 # facultatif : ce que TU as fait
   - Wrote the REST API
 period: Jan 2027
 visual: none                  # terminal, board ou none
+image: /projects/mon-projet.jpg  # facultatif : photo de couverture, à déposer dans public/projects/
+imageAlt: Description courte de la photo
 ---
 
 ## The problem

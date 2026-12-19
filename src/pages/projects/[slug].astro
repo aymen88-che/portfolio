@@ -37,7 +37,11 @@ const hasRole = Boolean(d.role || d.contribution?.length);
             {d.demo && <a href={d.demo} class="btn btn-glass glass">Live demo <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
-        {d.visual !== 'none' && (
+        {d.image ? (
+          <div class="fade-up h-72 overflow-hidden rounded-[1.5rem] sm:h-80" style="--d:.35s">
+            <img src={d.image} alt={d.imageAlt} class="size-full object-cover" />
+          </div>
+        ) : d.visual !== 'none' && (
           <div class="fade-up h-72 rounded-[1.5rem] bg-[image:var(--grad)] p-4 sm:h-80 sm:p-6" style="--d:.35s">
             {d.visual === 'terminal' ? <TerminalDemo /> : <BoardDemo />}
           </div>
@@ -54,6 +58,11 @@ const hasRole = Boolean(d.role || d.contribution?.length);
           {d.role && <p><strong>{d.role}</strong></p>}
           {d.contribution?.length ? <ul>{d.contribution.map((c) => <li>{c}</li>)}</ul> : null}
         </section>
+      )}
+      {d.image && d.visual !== 'none' && (
+        <figure class="not-prose my-8 h-72 rounded-[1.5rem] bg-[image:var(--grad)] p-4 sm:h-80 sm:p-6" aria-label="Demo">
+          {d.visual === 'terminal' ? <TerminalDemo /> : <BoardDemo />}
+        </figure>
       )}
       <Content />
     </article>

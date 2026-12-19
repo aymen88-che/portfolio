@@ -8,6 +8,8 @@ team: Team of 2 — with Yasser Torkani
 role: Lead author · 50 of 74 commits
 period: Nov – Dec 2026
 visual: terminal
+image: /projects/crash-tech.jpg
+imageAlt: An ambulance driving at speed through a city street
 ---
 
 ## The problem

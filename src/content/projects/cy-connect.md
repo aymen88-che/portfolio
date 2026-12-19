@@ -7,6 +7,8 @@ repo: https://github.com/Mustapha-Matrab/Projet-Info-MI-5-B
 team: Team project
 period: May 2026
 visual: board
+image: /projects/cy-connect.jpg
+imageAlt: Glowing neon game board of crosses and circles with a winning line of circles
 ---
 
 ## The game

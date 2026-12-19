@@ -133,3 +133,8 @@ const pio = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('playing'); pio.unobserve(e.target); }
 }, { threshold: 0.35 });
 plays.forEach((p) => pio.observe(p));
+
+// Code blocks that scroll sideways must be reachable with the keyboard.
+document.querySelectorAll<HTMLElement>('.prose-x pre').forEach((pre) => {
+  if (!pre.closest('[aria-hidden="true"]')) pre.tabIndex = 0;
+});

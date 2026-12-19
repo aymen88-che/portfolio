@@ -1,6 +1,6 @@
 # Portfolio — Aymen Cherif
 
-Site statique construit avec **Astro 5**, **TypeScript** et **Tailwind CSS 4**.
+Site statique construit avec **Astro 5**, **TypeScript** et **Tailwind CSS 4**. Mode sombre par défaut, mode clair disponible. Toutes les animations se coupent si le visiteur a demandé moins d'animations dans les réglages de son appareil.
 
 ## Lancer le projet en local
 
@@ -29,7 +29,7 @@ Ouvre ensuite http://localhost:4321. La page se recharge à chaque modification.
 |---|---|
 | Mon texte, mes liens, mes langues, mes compétences, ma formation | `src/data/profile.ts` |
 | Un projet | `src/content/projects/<nom>.md` |
-| Les couleurs | `src/styles/global.css` (variables `--paper`, `--ink`, `--accent`) |
+| Les couleurs | `src/styles/global.css` (variables `--c1`, `--c2`, `--c3` pour le dégradé, `--bg` pour le fond) |
 | La photo / l'avatar | mets l'image dans `public/` et renseigne `avatar: '/mon-image.png'` dans `profile.ts` |
 | Le CV | mets le PDF dans `public/` et renseigne `cv: '/cv-aymen-cherif.pdf'` dans `profile.ts` ; le bouton apparaît tout seul |
 | L'image d'aperçu des liens (LinkedIn, Discord…) | `public/og.png` (1200 × 630) |
@@ -53,7 +53,7 @@ contribution:                 # facultatif : ce que TU as fait
   - Designed the database schema
   - Wrote the REST API
 period: Jan 2027
-visual: none                  # tree, grid ou none
+visual: none                  # terminal, board ou none
 ---
 
 ## The problem
@@ -92,6 +92,7 @@ src/
 ├── content.config.ts        # format attendu d'un projet
 ├── components/              # sections de la page d'accueil
 ├── layouts/Base.astro       # en-tête, pied de page, thème clair/sombre
+├── scripts/fx.ts            # animations (apparitions, compteurs, réseau du hero)
 ├── pages/                   # index, pages projet, 404
 ├── lib/skills.ts            # lien compétences ↔ projets
 └── styles/global.css        # couleurs, typographie

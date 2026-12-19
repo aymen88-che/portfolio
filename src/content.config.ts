@@ -19,7 +19,7 @@ const projects = defineCollection({
     contribution: z.array(z.string()).optional(),
     period: z.string(),
     /** Small illustration on the card. */
-    visual: z.enum(['tree', 'grid', 'none']).default('none'),
+    visual: z.enum(['terminal', 'board', 'none']).default('none'),
   }),
 });
 

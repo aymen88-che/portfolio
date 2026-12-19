@@ -16,12 +16,13 @@ const nav = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#education', label: 'Education' },
 ].map((n) => ({ ...n, href: onHome ? n.href : `/${n.href}` }));
+const contactHref = onHome ? '#contact' : '/#contact';
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,46 +32,36 @@ const year = new Date().getFullYear();
         d.classList.add('js');
         var t = null;
         try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) d.classList.add('dark');
+        if (t === 'light') d.classList.remove('dark');
       })();
     </script>
-    <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121215" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#07070c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo {...props} />
   </head>
-  <body class="min-h-dvh bg-paper text-ink">
+  <body class="min-h-dvh bg-bg text-ink">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
       >Skip to content</a
     >
 
-    <header class="sticky top-0 z-40 border-b border-rule/70 bg-paper/85 backdrop-blur-md">
-      <div class="wrap flex h-16 items-center justify-between">
-        <a href="/" class="font-mono text-sm tracking-wide text-ink">
-          <span class="font-medium">{profile.initials}</span><span class="text-ink-3" aria-hidden="true">.</span><span class="sr-only"> — {profile.name}, home</span>
+    <header class="fixed inset-x-0 top-4 z-50 px-4">
+      <div class="glass mx-auto flex h-14 max-w-3xl items-center justify-between rounded-full pl-5 pr-2 shadow-[0_10px_40px_-15px_rgb(0_0_0/0.5)]">
+        <a href="/" class="flex items-center gap-2 font-display text-sm font-semibold">
+          <span class="grid size-7 place-items-center rounded-full bg-[image:var(--grad)] text-[0.65rem] text-white" aria-hidden="true">{profile.initials}</span>
+          <span class="hidden sm:inline">{profile.name.split(' ')[0]}<span class="grad-text">.</span></span>
+          <span class="sr-only sm:hidden">{profile.name}, home</span>
         </a>
-        <nav aria-label="Main">
-          <ul class="flex items-center gap-1 sm:gap-2">
-            {
-              nav.map((n) => (
-                <li class="hidden sm:block">
-                  <a href={n.href} class="rounded-sm px-2.5 py-2 font-mono text-[0.8rem] text-ink-2 transition-colors hover:text-accent">
-                    {n.label}
-                  </a>
-                </li>
-              ))
-            }
-            <li class="sm:hidden">
-              <a href={nav[1].href} class="px-2 py-2 font-mono text-[0.8rem] text-ink-2">Projects</a>
-            </li>
-            <li class="sm:hidden">
-              <a href={nav[3].href} class="px-2 py-2 font-mono text-[0.8rem] text-ink-2">Contact</a>
-            </li>
-            <li><ThemeToggle /></li>
+        <nav aria-label="Main" class="flex items-center gap-1">
+          <ul class="hidden items-center md:flex">
+            {nav.map((n) => (
+              <li><a href={n.href} class="rounded-full px-3 py-2 text-sm text-ink-2 transition-colors hover:bg-ink/10 hover:text-ink">{n.label}</a></li>
+            ))}
           </ul>
+          <ThemeToggle />
+          <a href={contactHref} class="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-bg transition-transform hover:scale-[1.03]">Contact</a>
         </nav>
       </div>
     </header>
@@ -79,35 +70,19 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-rule">
-      <div class="wrap flex flex-col gap-3 py-8 font-mono text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {year} {profile.name} · {profile.location}</p>
+    <footer class="relative mt-32 border-t border-line">
+      <div class="wrap flex flex-col gap-4 py-10 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {year} {profile.name} · Paris</p>
         <p class="flex gap-5">
-          <a class="link text-ink-3" href={profile.links.github} rel="me">GitHub</a>
-          <a class="link text-ink-3" href={profile.links.linkedin} rel="me">LinkedIn</a>
-          <a class="link text-ink-3" href={`mailto:${profile.email}`}>Email</a>
+          <a class="link" href={profile.links.github} rel="me">GitHub</a>
+          <a class="link" href={profile.links.linkedin} rel="me">LinkedIn</a>
+          <a class="link" href={`mailto:${profile.email}`}>Email</a>
         </p>
       </div>
     </footer>
 
     <script>
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) {
-                e.target.classList.add('in');
-                io.unobserve(e.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px' },
-        );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('in'));
-      }
+      import '../scripts/fx.ts';
     </script>
   </body>
 </html>

@@ -1,31 +1,48 @@
 ---
 import { profile } from '../data/profile';
-import SectionHead from './SectionHead.astro';
-const github = profile.links.github.replace('https://', '');
-const linkedin = profile.links.linkedin.replace('https://www.', '');
 ---
-<section id="contact" class="reveal wrap pt-24 md:pt-32" aria-labelledby="contact-title">
-  <SectionHead n={5} id="contact" title="Contact" />
-  <div class="grid gap-x-12 md:grid-cols-[8rem_1fr]">
-    <div class="hidden md:block"></div>
-    <div>
-      <p class="max-w-2xl font-display text-[clamp(1.6rem,3.5vw,2.5rem)] leading-tight">
-        Internship, project or just a question about one of my repos — write to me.
-      </p>
-      <a href={`mailto:${profile.email}`} class="mt-8 inline-block break-all font-mono text-lg text-accent underline decoration-1 underline-offset-[0.3em] sm:text-2xl">
-        {profile.email}
-      </a>
-      <ul class="mt-12 grid max-w-2xl border-t border-ink font-mono text-sm sm:grid-cols-2">
-        <li class="border-b border-rule sm:border-r sm:pr-6">
-          <a href={profile.links.github} rel="me" class="flex justify-between gap-4 py-4 hover:text-accent"><span class="text-ink-3">GitHub</span><span>{github} ↗</span></a>
-        </li>
-        <li class="border-b border-rule sm:pl-6">
-          <a href={profile.links.linkedin} rel="me" class="flex justify-between gap-4 py-4 hover:text-accent"><span class="text-ink-3">LinkedIn</span><span class="truncate">{linkedin.replace('linkedin.com/in/', 'in/')} ↗</span></a>
-        </li>
+<section id="contact" class="wrap pt-28 md:pt-36" aria-labelledby="contact-title">
+  <div class="reveal noise relative overflow-hidden rounded-[2rem] bg-[image:var(--grad)] p-8 text-white sm:p-14 lg:p-20">
+    <div class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-white/20 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-32 left-10 size-96 rounded-full bg-black/20 blur-3xl" aria-hidden="true"></div>
+    <div class="relative">
+      <p class="font-mono text-sm text-white/80">05 / Contact</p>
+      <h2 id="contact-title" class="mt-4 max-w-3xl text-[clamp(2.2rem,6vw,4.75rem)]">Let's build something together.</h2>
+      <p class="mt-6 max-w-xl text-lg text-white/85">Internship, project, or a question about one of my repos — my inbox is open.</p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${profile.email}`} class="inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-[#0d0d14] transition-transform hover:-translate-y-0.5">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          <span class="break-all">{profile.email}</span>
+        </a>
+        <button type="button" id="copy-email" data-email={profile.email} class="inline-flex min-h-12 items-center rounded-full border border-white/40 px-5 py-3 text-sm font-semibold transition hover:bg-white/15">
+          Copy email
+        </button>
+        {profile.cv && (
+          <a href={profile.cv} download class="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold transition hover:bg-white/15">Download CV <span aria-hidden="true">↓</span></a>
+        )}
+      </div>
+
+      <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/25 pt-8 text-sm">
+        <li><a href={profile.links.github} rel="me" class="underline decoration-white/40 underline-offset-4 hover:decoration-white">GitHub ↗</a></li>
+        <li><a href={profile.links.linkedin} rel="me" class="underline decoration-white/40 underline-offset-4 hover:decoration-white">LinkedIn ↗</a></li>
+        <li class="text-white/80">{profile.location}</li>
       </ul>
-      {profile.cv && (
-        <a href={profile.cv} download class="btn btn-primary mt-10">Download CV (PDF) <span aria-hidden="true">↓</span></a>
-      )}
     </div>
   </div>
+  <p class="sr-only" role="status" id="copy-status"></p>
 </section>
+<script>
+  const btn = document.getElementById('copy-email') as HTMLButtonElement | null;
+  const status = document.getElementById('copy-status');
+  btn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.email!);
+      btn.textContent = 'Copied ✓';
+      if (status) status.textContent = 'Email address copied';
+    } catch {
+      btn.textContent = btn.dataset.email!;
+    }
+    setTimeout(() => (btn.textContent = 'Copy email'), 2000);
+  });
+</script>

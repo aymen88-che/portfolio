@@ -5,12 +5,12 @@ import SectionHead from './SectionHead.astro';
 import ProjectCard from './ProjectCard.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section id="projects" class="reveal wrap pt-24 md:pt-32" aria-labelledby="projects-title">
-  <SectionHead n={2} id="projects" title="Selected work" />
+<section id="projects" class="wrap pt-28 md:pt-36" aria-labelledby="projects-title">
+  <SectionHead id="projects" eyebrow="02 / Projects" title="Selected" accent="work." intro="Real code, built at CY Tech. Every project links to its source on GitHub." />
   <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
     {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
   </div>
-  <p class="mt-8 font-mono text-sm text-ink-3">
-    More on <a class="link" href={profile.links.github}>GitHub</a>.
-  </p>
+  <div class="reveal mt-10 flex justify-center">
+    <a href={profile.links.github} class="btn btn-glass glass">More on GitHub <span aria-hidden="true">↗</span></a>
+  </div>
 </section>

@@ -7,7 +7,7 @@ repo: https://github.com/ryderofblock/Projet-Crash-Tech--MI-2-K
 team: Team of 2 — with Yasser Torkani
 role: Lead author · 50 of 74 commits
 period: Nov – Dec 2026
-visual: tree
+visual: terminal
 ---
 
 ## The problem

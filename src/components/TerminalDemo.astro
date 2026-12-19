@@ -1,0 +1,21 @@
+---
+// Animated terminal showing real Crash Tech output (from the project README).
+const lines: { t: string; c?: string }[] = [
+  { t: '$ ./crashTech CRASH_DATA data.csv', c: 'text-[#d4ff3a]' },
+  { t: 'Annee (2005-2024) : 2005', c: 'text-white/60' },
+  { t: "Id de l'accident : 1", c: 'text-white/60' },
+  { t: '--- Accident 00000001 (2005) ---', c: 'text-[#2ec5ff]' },
+  { t: '  Vehicule A01 - trajet : Domicile - travail' },
+  { t: '     - Conducteur, 25 ans, homme : Indemne' },
+  { t: '  Vehicule B01 - trajet : Loisirs' },
+  { t: '     - Conducteur, 30 ans, femme : Blesse grave', c: 'text-[#ff6a3d]' },
+  { t: '     - Passager, 28 ans, femme : Blesse leger' },
+];
+---
+<div class="relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b12] text-left shadow-2xl" data-terminal aria-hidden="true">
+  <div class="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+    <span class="size-2.5 rounded-full bg-[#ff5f57]"></span><span class="size-2.5 rounded-full bg-[#febc2e]"></span><span class="size-2.5 rounded-full bg-[#28c840]"></span>
+    <span class="ml-3 font-mono text-[0.7rem] text-white/40">crashTech — zsh</span>
+  </div>
+  <pre class="overflow-hidden px-4 py-4 font-mono text-[0.68rem] leading-[1.75] text-white/85 sm:text-[0.74rem]">{lines.map((l) => <span data-line class={`block whitespace-pre ${l.c ?? ''}`}>{l.t}</span>)}</pre>
+</div>

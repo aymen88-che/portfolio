@@ -6,7 +6,7 @@ tech: [C, Make]
 repo: https://github.com/Mustapha-Matrab/Projet-Info-MI-5-B
 team: Team project
 period: May 2026
-visual: grid
+visual: board
 ---
 
 ## The game

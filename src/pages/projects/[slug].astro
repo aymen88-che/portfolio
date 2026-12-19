@@ -1,6 +1,8 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import TerminalDemo from '../../components/TerminalDemo.astro';
+import BoardDemo from '../../components/BoardDemo.astro';
 import { profile } from '../../data/profile';
 
 export async function getStaticPaths() {
@@ -18,47 +20,67 @@ const { Content } = await render(project);
 const hasRole = Boolean(d.role || d.contribution?.length);
 ---
 <Base title={`${d.title} — ${profile.name}`} description={d.summary} type="article">
-  <article class="wrap pt-10 sm:pt-14">
-    <a href="/#projects" class="font-mono text-sm text-ink-3 hover:text-accent">← All projects</a>
-
-    <header class="mt-10 grid [&>*]:min-w-0 gap-10 border-b border-ink pb-10 lg:grid-cols-[1fr_18rem]">
-      <div>
-        <p class="label">{d.period} · {d.team}</p>
-        <h1 class="mt-4 text-[clamp(3rem,8vw,5.5rem)] leading-[0.95]">{d.title}</h1>
-        <p class="mt-6 max-w-2xl font-display text-2xl leading-snug text-ink-2">{d.summary}</p>
-      </div>
-      <aside class="space-y-6 text-sm lg:border-l lg:border-rule lg:pl-8" aria-label="Project facts">
+  <section class="noise relative overflow-hidden pb-16 pt-32 sm:pt-36">
+    <div class="blobs" aria-hidden="true">
+      <div class="blob blob-a left-[-15%] top-[-30%] size-[40vw] max-w-[560px] bg-c1"></div>
+      <div class="blob blob-b right-[-10%] top-[-20%] size-[36vw] max-w-[500px] bg-c2"></div>
+    </div>
+    <div class="wrap relative">
+      <a href="/#projects" class="fade-up inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink">← All projects</a>
+      <div class="mt-8 grid items-end gap-10 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <p class="label mb-2">Stack</p>
-          <ul class="flex flex-wrap gap-2">{d.tech.map((t) => <li class="border border-rule px-2 py-0.5 font-mono text-xs">{t}</li>)}</ul>
+          <p class="eyebrow fade-up" style="--d:.1s">{d.period} · {d.team}</p>
+          <h1 class="fade-up mt-5 text-[clamp(2.8rem,8vw,6rem)] font-bold leading-[0.95]" style="--d:.2s">{d.title}</h1>
+          <p class="fade-up mt-6 max-w-2xl text-xl text-ink-2" style="--d:.3s">{d.summary}</p>
+          <div class="fade-up mt-8 flex flex-wrap gap-3" style="--d:.4s">
+            <a href={d.repo} class="btn btn-primary">Source on GitHub <span aria-hidden="true">↗</span></a>
+            {d.demo && <a href={d.demo} class="btn btn-glass glass">Live demo <span aria-hidden="true">↗</span></a>}
+          </div>
         </div>
-        <div class="flex flex-col gap-2">
-          <a href={d.repo} class="btn btn-primary justify-between">Source on GitHub <span aria-hidden="true">↗</span></a>
-          {d.demo && <a href={d.demo} class="btn btn-ghost justify-between">Live demo <span aria-hidden="true">↗</span></a>}
-        </div>
-      </aside>
-    </header>
-
-    <div class="grid gap-12 pt-4 lg:grid-cols-[1fr_18rem]">
-      <div class="prose-notebook min-w-0">
-        {hasRole && (
-          <section aria-labelledby="role-title">
-            <h2 id="role-title">My role</h2>
-            {d.role && <p><strong>{d.role}</strong></p>}
-            {d.contribution?.length ? <ul>{d.contribution.map((c) => <li>{c}</li>)}</ul> : null}
-          </section>
+        {d.visual !== 'none' && (
+          <div class="fade-up h-72 rounded-[1.5rem] bg-[image:var(--grad)] p-4 sm:h-80 sm:p-6" style="--d:.35s">
+            {d.visual === 'terminal' ? <TerminalDemo /> : <BoardDemo />}
+          </div>
         )}
-        <Content />
       </div>
     </div>
+  </section>
 
-    {next.id !== project.id && (
-      <nav class="mt-20 border-t border-ink pt-8" aria-label="Next project">
-        <a href={`/projects/${next.id}/`} class="group flex items-baseline justify-between gap-6">
-          <span class="label">Next project</span>
-          <span class="font-display text-3xl transition-colors group-hover:text-accent sm:text-4xl">{next.data.title} →</span>
-        </a>
-      </nav>
-    )}
-  </article>
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_18rem]">
+    <article class="prose-x min-w-0">
+      {hasRole && (
+        <section aria-labelledby="role-title">
+          <h2 id="role-title">My role</h2>
+          {d.role && <p><strong>{d.role}</strong></p>}
+          {d.contribution?.length ? <ul>{d.contribution.map((c) => <li>{c}</li>)}</ul> : null}
+        </section>
+      )}
+      <Content />
+    </article>
+    <aside class="lg:pt-12" aria-label="Project facts">
+      <div class="card sticky top-24 space-y-6 p-6">
+        <div>
+          <p class="text-sm text-ink-3">Stack</p>
+          <ul class="mt-3 flex flex-wrap gap-2">{d.tech.map((t) => <li class="chip">{t}</li>)}</ul>
+        </div>
+        <div>
+          <p class="text-sm text-ink-3">Team</p>
+          <p class="mt-1">{d.team}</p>
+        </div>
+        <div>
+          <p class="text-sm text-ink-3">When</p>
+          <p class="mt-1">{d.period}</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  {next.id !== project.id && (
+    <nav class="wrap mt-24" aria-label="Next project">
+      <a href={`/projects/${next.id}/`} class="card group flex flex-col gap-2 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <span class="text-sm text-ink-3">Next project</span>
+        <span class="font-display text-3xl font-semibold transition-colors group-hover:text-c2 sm:text-5xl">{next.data.title} <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+  )}
 </Base>

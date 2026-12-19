@@ -2,30 +2,40 @@
 import { getCollection } from 'astro:content';
 import { profile } from '../data/profile';
 import { projectsUsing } from '../lib/skills';
+import { iconFor } from '../lib/icons';
 import SectionHead from './SectionHead.astro';
 const projects = await getCollection('projects');
 ---
-<section id="skills" class="reveal wrap pt-24 md:pt-32" aria-labelledby="skills-title">
-  <SectionHead n={3} id="skills" title="Skills" />
-  <div class="grid gap-x-12 md:grid-cols-[8rem_1fr]">
-    <p class="label mb-8 normal-case tracking-normal md:mb-0">Where a skill shows up in a project, it says so.</p>
-    <div class="grid gap-10 sm:grid-cols-2">
-      {profile.skills.map((g) => (
-        <div>
-          <h3 class="mb-4 border-b border-ink pb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink">{g.group}</h3>
-          <ul class="divide-y divide-rule">
-            {g.items.map((s) => {
-              const used = projectsUsing(s, projects);
-              return (
-                <li class="flex items-baseline justify-between gap-4 py-2.5">
-                  <span>{s}</span>
-                  {used.length > 0 && <span class="text-right font-mono text-xs text-ink-3">{used.join(' · ')}</span>}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-    </div>
+<section id="skills" class="wrap pt-28 md:pt-36" aria-labelledby="skills-title">
+  <SectionHead id="skills" eyebrow="03 / Skills" title="My" accent="toolbox." intro="No made-up percentages: when a skill is used in one of my projects, the project is named." />
+  <div class="grid gap-6 md:grid-cols-2">
+    {profile.skills.map((g, gi) => (
+      <div class="reveal card p-6 sm:p-8" style={`--d:${gi * 0.08}s`}>
+        <h3 class="flex items-center gap-3 text-lg">
+          <span class="size-2.5 rounded-full bg-[image:var(--grad)]" aria-hidden="true"></span>{g.group}
+        </h3>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+          {g.items.map((s) => {
+            const icon = iconFor(s);
+            const used = projectsUsing(s, projects);
+            return (
+              <li class="group/s flex items-center gap-3 rounded-2xl border border-line p-3 transition-colors hover:border-transparent hover:bg-ink/[0.06]">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-ink/[0.06] transition-transform group-hover/s:scale-110" aria-hidden="true">
+                  {icon ? (
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill={`#${icon.hex}`}><path d={icon.path} /></svg>
+                  ) : (
+                    <span class="grad-text font-display text-sm font-bold">{s.slice(0, 2)}</span>
+                  )}
+                </span>
+                <span class="min-w-0">
+                  <span class="block font-medium">{s}</span>
+                  {used.length > 0 && <span class="block truncate text-xs text-ink-3">in {used.join(', ')}</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
   </div>
 </section>

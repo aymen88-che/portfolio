@@ -2,10 +2,15 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" description="This page does not exist.">
-  <section class="wrap py-32">
-    <p class="label">Error 404</p>
-    <h1 class="mt-4 text-6xl sm:text-7xl">No such page.</h1>
-    <p class="mt-6 max-w-lg text-lg text-ink-2">The link may be broken, or the page may have moved.</p>
-    <a href="/" class="btn btn-primary mt-10">Back to home</a>
+  <section class="noise relative grid min-h-[80svh] place-items-center overflow-hidden pt-24">
+    <div class="blobs" aria-hidden="true">
+      <div class="blob blob-a left-[10%] top-[10%] size-[30vw] bg-c2"></div>
+      <div class="blob blob-b right-[10%] bottom-[10%] size-[30vw] bg-c3"></div>
+    </div>
+    <div class="wrap relative text-center">
+      <p class="grad-text font-display text-[clamp(6rem,20vw,12rem)] font-bold leading-none">404</p>
+      <h1 class="mt-4 text-3xl sm:text-4xl">This page doesn't exist.</h1>
+      <a href="/" class="btn btn-primary mt-10">Back to home</a>
+    </div>
   </section>
 </Base>

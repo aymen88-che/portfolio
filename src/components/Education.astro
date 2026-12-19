@@ -2,17 +2,18 @@
 import { profile } from '../data/profile';
 import SectionHead from './SectionHead.astro';
 ---
-<section id="education" class="reveal wrap pt-24 md:pt-32" aria-labelledby="education-title">
-  <SectionHead n={4} id="education" title="Education" />
-  <ol class="grid gap-x-12 md:grid-cols-[8rem_1fr]">
-    {profile.education.map((e) => (
-      <li class="contents">
-        <p class="font-mono text-sm text-ink-3 md:pt-1.5">{e.years}</p>
-        <div class="mb-10 mt-2 border-l border-ink pl-6 md:mt-0">
-          <h3 class="text-2xl sm:text-3xl">{e.school}</h3>
-          <p class="mt-2 text-ink-2">{e.program}</p>
-          <ul class="mt-4 space-y-1.5 text-[0.95rem] text-ink-3">
-            {e.details.map((d) => <li>{d}</li>)}
+<section id="education" class="wrap pt-28 md:pt-36" aria-labelledby="education-title">
+  <SectionHead id="education" eyebrow="04 / Education" title="Where I" accent="learn." />
+  <ol class="relative space-y-6 border-l-2 border-transparent pl-8 [border-image:var(--grad)_1] sm:pl-12">
+    {profile.education.map((e, i) => (
+      <li class="reveal relative" style={`--d:${i * 0.1}s`}>
+        <span class="absolute -left-[2.55rem] top-8 size-4 rounded-full border-4 border-bg bg-c2 sm:-left-[3.55rem]" aria-hidden="true"></span>
+        <div class="card p-7 sm:p-9">
+          <p class="chip">{e.years}</p>
+          <h3 class="mt-4 text-2xl sm:text-3xl">{e.school}</h3>
+          <p class="mt-2 text-lg text-ink-2">{e.program}</p>
+          <ul class="mt-5 space-y-2 text-ink-2">
+            {e.details.map((d) => <li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-c3" aria-hidden="true"></span>{d}</li>)}
           </ul>
         </div>
       </li>

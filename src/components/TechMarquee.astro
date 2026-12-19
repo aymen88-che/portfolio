@@ -1,0 +1,25 @@
+---
+import { profile } from '../data/profile';
+import { iconFor } from '../lib/icons';
+const items = profile.skills.flatMap((g) => g.items);
+const row = [...items, ...items];
+---
+<div class="marquee relative overflow-hidden border-y border-line py-5" aria-label="Technologies I work with">
+  <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-bg to-transparent"></div>
+  <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-bg to-transparent"></div>
+  <ul class="marquee-track flex w-max gap-10">
+    {row.map((s, i) => {
+      const icon = iconFor(s);
+      return (
+        <li class="flex items-center gap-3 whitespace-nowrap font-display text-lg text-ink-2" aria-hidden={i >= items.length ? 'true' : undefined}>
+          {icon ? (
+            <svg viewBox="0 0 24 24" width="22" height="22" fill={`#${icon.hex}`} class="shrink-0" aria-hidden="true"><path d={icon.path} /></svg>
+          ) : (
+            <span class="size-2 rounded-full bg-[image:var(--grad)]" aria-hidden="true"></span>
+          )}
+          {s}
+        </li>
+      );
+    })}
+  </ul>
+</div>

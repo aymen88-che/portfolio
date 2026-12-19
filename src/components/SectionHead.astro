@@ -1,8 +1,11 @@
 ---
-interface Props { n: number; id: string; title: string; kicker?: string }
-const { n, id, title, kicker } = Astro.props;
+interface Props { id: string; eyebrow: string; title: string; accent?: string; intro?: string }
+const { id, eyebrow, title, accent, intro } = Astro.props;
 ---
-<div class="mb-10 grid gap-3 md:gap-x-12 md:mb-14 md:grid-cols-[8rem_1fr] md:items-baseline">
-  <p class="label" aria-hidden="true">§ {n}{kicker ? ` — ${kicker}` : ''}</p>
-  <h2 id={`${id}-title`} class="text-4xl sm:text-5xl">{title}</h2>
+<div class="reveal mb-12 max-w-3xl md:mb-16">
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 id={`${id}-title`} class="mt-4 text-[clamp(2.2rem,5.5vw,4rem)]">
+    {title}{accent && <> <span class="grad-text">{accent}</span></>}
+  </h2>
+  {intro && <p class="mt-5 text-lg text-ink-2">{intro}</p>}
 </div>

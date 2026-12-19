@@ -13,7 +13,7 @@ const orbit = ['C', 'Python', 'JavaScript', 'PHP', 'CSS', 'Git & GitHub']
   <div class="absolute inset-[12%] rounded-full p-[3px]">
     <div class="grid size-full place-items-center overflow-hidden rounded-full bg-bg-2">
       {profile.avatar ? (
-        <img src={profile.avatar} alt={`Neon line-art avatar of ${profile.name}`} class="size-full object-cover" width="320" height="320" />
+        <img src={profile.avatar} alt={`Portrait of ${profile.name}`} class="size-full object-cover" width="320" height="320" />
       ) : (
         <span class="grad-text font-display text-[clamp(3rem,7vw,5.5rem)] font-bold" role="img" aria-label={`${profile.name} monogram`}>{profile.initials}</span>
       )}

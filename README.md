@@ -30,7 +30,7 @@ Ouvre ensuite http://localhost:4321. La page se recharge à chaque modification.
 | Mon texte, mes liens, mes langues, mes compétences, ma formation | `src/data/profile.ts` |
 | Un projet | `src/content/projects/<nom>.md` |
 | Les couleurs | `src/styles/global.css` (variables `--c1`, `--c2`, `--c3` pour le dégradé, `--bg` pour le fond) |
-| L'avatar | `public/avatar.svg` (illustration modifiable dans un éditeur de texte ou Figma) ; pour une photo, mets-la dans `public/` et renseigne `avatar: '/ma-photo.jpg'` dans `profile.ts` |
+| La photo | remplace `public/avatar.jpg` (carré, 640 × 640 conseillé) ; ou mets une autre image dans `public/` et renseigne `avatar: '/mon-image.jpg'` dans `profile.ts` |
 | Le CV | mets le PDF dans `public/` et renseigne `cv: '/cv-aymen-cherif.pdf'` dans `profile.ts` ; le bouton apparaît tout seul |
 | L'image d'aperçu des liens (LinkedIn, Discord…) | `public/og.png` (1200 × 630) |
 

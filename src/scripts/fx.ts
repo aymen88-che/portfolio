@@ -26,23 +26,6 @@ document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
   card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
 
-// Count-up numbers
-const counters = document.querySelectorAll<HTMLElement>('[data-count]');
-const cio = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    const el = e.target as HTMLElement; cio.unobserve(el);
-    const end = Number(el.dataset.count); const suffix = el.dataset.suffix ?? '';
-    if (reduce) { el.textContent = end + suffix; continue; }
-    const t0 = performance.now(), dur = 1400;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-      el.textContent = v + suffix; if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-}, { threshold: 0.6 });
-counters.forEach((c) => cio.observe(c));
 
 // Typewriter that cycles through phrases
 const tw = document.querySelector<HTMLElement>('[data-typewriter]');

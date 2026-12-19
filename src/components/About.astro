@@ -1,12 +1,6 @@
 ---
 import { profile } from '../data/profile';
 import SectionHead from './SectionHead.astro';
-const stats = [
-  { n: 20, suffix: '', label: 'years of road-accident data analysed in C' },
-  { n: 50, suffix: '+', label: 'commits as lead author on Crash Tech' },
-  { n: 2, suffix: '', label: 'C projects shipped in team' },
-  { n: 3, suffix: '', label: 'languages spoken' },
-];
 ---
 <section id="about" class="wrap pt-28 md:pt-36" aria-labelledby="about-title">
   <SectionHead id="about" eyebrow="01 / About" title="Math brain," accent="builder hands." />
@@ -38,15 +32,4 @@ const stats = [
     </div>
   </div>
 
-  <dl class="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
-    {stats.map((s, i) => (
-      <div class="reveal card p-6 sm:p-7" style={`--d:${i * 0.08}s`}>
-        <dt class="sr-only">{s.label}</dt>
-        <dd>
-          <span class="grad-text block font-display text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-none" data-count={s.n} data-suffix={s.suffix}>{s.n}{s.suffix}</span>
-          <span class="mt-3 block text-sm text-ink-2" aria-hidden="true">{s.label}</span>
-        </dd>
-      </div>
-    ))}
-  </dl>
 </section>
